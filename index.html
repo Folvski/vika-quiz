@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Квиз о Викуле</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="bg"></div>
+
+  <main id="home" class="screen">
+    <img class="home-vika" src="img/stickers/vika1.webp" alt="Вика">
+    <h1>Квиз<br>о Викуле</h1>
+    <button class="btn" id="play" style="--c:#ff006a">Погнали!</button>
+    <button class="btn" id="vika" style="--c:#6600ff;--b:#2a0066">Нажать Вике</button>
+    <div class="home-bottom">
+      <div class="num"><img src="img/stickers/num3.webp" alt="3"><img src="img/stickers/num1.webp" alt="1"></div>
+      <img class="home-dogs" src="img/stickers/s10.webp" alt="">
+    </div>
+  </main>
+
+  <main id="game" class="screen" hidden>
+    <nav>
+      <button class="arrow" id="prev" aria-label="Назад">←</button>
+      <button class="title" id="title" aria-label="На главный экран"></button>
+      <button class="arrow" id="next" aria-label="Вперёд">→</button>
+    </nav>
+    <div class="deco" id="deco" hidden>
+      <img class="st" id="stExtra1" alt="">
+      <img class="st" id="stExtra2" alt="">
+    </div>
+    <div class="wrap">
+      <img class="st st-top" id="stTop" alt="">
+      <section class="card" id="card"></section>
+    </div>
+    <div class="bottom" id="bottom">
+      <img class="st" id="stBottom" alt="">
+      <img class="st heart" id="stHeart" alt="">
+    </div>
+  </main>
+
+  <div id="popup" hidden>
+    <div class="pop-card">
+      <p id="popLabel"></p>
+      <img id="popImg" alt="">
+      <div id="popValue"></div>
+    </div>
+  </div>
+
+  <script src="js/rounds.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
