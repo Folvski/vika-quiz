@@ -38,6 +38,7 @@ function showPopup(label, value, color, img) {
   $('popValue').classList.toggle('long', value.length > 8);
   $('popup').style.setProperty('--c', color);
   $('popup').hidden = false;
+  sfx('pop');
 }
 $('popup').onclick = () => $('popup').hidden = true;
 

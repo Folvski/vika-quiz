@@ -41,7 +41,10 @@ function results(card) {
     el('span', '', row, (winners.includes(x.name) ? '🏆 ' : '') + x.name);
     el('span', '', row, x.points);
   });
-  if (best) [0, 700, 1400].forEach(t => setTimeout(confetti, t));
+  if (best) {
+    [0, 700, 1400].forEach(t => setTimeout(confetti, t));
+    sfx('birthday');
+  }
   button(card, 'Сбросить баллы', '#999', () => ask('Сбросить?', 'Все баллы обнулятся', () => { scores = {}; saveScores(); render(); }));
 }
 
@@ -59,7 +62,7 @@ function admin(r, card) {
         scores[round] = remove ? scores[round].filter(x => x !== name) : [...(scores[round] || []), name];
         saveScores();
         draw();
-        if (!remove) confetti();
+        if (!remove) { confetti(); sfx('win'); }
       });
     });
     const draw = () => {

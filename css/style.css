@@ -184,3 +184,5 @@ nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index
 .with-hero .hero-box { margin-top: auto; }
 .with-hero .wrap { margin-bottom: auto; }
 #home h1 { margin: 1vh 0 0; font-size: min(12vw, 52px, 6.4vh); }
+#mute { position: absolute; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 5; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.85); font-size: 20px; }
+#home { position: relative; }

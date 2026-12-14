@@ -47,7 +47,7 @@ function timer(card, key, seconds, label, onStart = () => {}, onEnd = () => {}) 
     const end = state.ends[key];
     const left = end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : seconds;
     face.textContent = left ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Время вышло!';
-    if (end && !left) { clearInterval(tick); onEnd(); }
+    if (end && !left) { if (Date.now() - end < 1000) sfx('end'); clearInterval(tick); onEnd(); }
   };
   function run() {
     start.hidden = true;
@@ -110,10 +110,13 @@ const TOPICS = ['Фрукты', 'Страны', 'Фильмы', 'Животны�
 // таймер, который можно запускать заново
 function countdown(face, seconds, onEnd) {
   const end = Date.now() + seconds * 1000;
+  let last;
   const draw = () => {
     const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (left !== last && left > 0 && left < 30) sfx('tick');
+    last = left;
     face.textContent = `0:${String(left).padStart(2, '0')}`;
-    if (!left) { clearInterval(tick); onEnd(); }
+    if (!left) { clearInterval(tick); sfx('end'); onEnd(); }
   };
   clearInterval(tick);
   tick = setInterval(draw, 250);
@@ -132,6 +135,7 @@ const GAMES = {
     const b = button(card, '', '#ff006a', () => {
       showPopup('Это фильм:', r.answer, '#7b55ff');
       confetti();
+      sfx('win');
     });
     // ответ открывается через 15 секунд после первого захода в раунд
     state.ends ??= {};
@@ -184,6 +188,7 @@ const GAMES = {
         start.disabled = change.disabled = false;
         navigator.vibrate?.(600);
         showPopup('БУМ 💥', '', '#e0101c', 'img/stickers/vika_shock.webp');
+        sfx('boom');
       });
     });
     const change = button(card, 'Другая тема', '#7b55ff', () => {
@@ -259,6 +264,7 @@ const GAMES = {
         lock();
         const right = name === 'Вилка';
         showPopup(right ? 'Правильно! Мой ответ:' : 'Неправильно! Мой ответ:', name, right ? '#12a150' : '#e0101c');
+        sfx(right ? 'win' : 'lose');
         if (right) confetti();
       }));
     lock();
@@ -368,7 +374,7 @@ const GAMES = {
       const draw = () => {
         const left = Math.max(0, Math.ceil((state.ends.memory - Date.now()) / 1000));
         face.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-        if (!left) { clearInterval(tick); closeModal(); finish(); }
+        if (!left) { clearInterval(tick); sfx('end'); closeModal(); finish(); }
       };
       clearInterval(tick);
       tick = setInterval(draw, 250);
@@ -430,7 +436,7 @@ const GAMES = {
     place.style.setProperty('--c', '#0038ff');
     const done = el('button', 'btn', card, 'Я всё!!');
     done.style.setProperty('--c', '#ff006a');
-    done.onclick = () => { showPopup('Я всё!', '', '#ff006a', 'img/puzzle.jpg'); confetti(); };
+    done.onclick = () => { showPopup('Я всё!', '', '#ff006a', 'img/puzzle.jpg'); confetti(); sfx('win'); };
 
     let from = null, picked = null;
     const draw = () => {
