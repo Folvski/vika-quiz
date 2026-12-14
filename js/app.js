@@ -25,6 +25,8 @@ function sticker(el, name, angle) {
 }
 
 function showPopup(label, value, color, img) {
+  $('popup').classList.remove('paint');
+  document.querySelector('.palette')?.remove();
   $('popup').classList.remove('side');
   $('popValue').style.fontSize = '';
   $('popImg').hidden = !img;
@@ -43,6 +45,11 @@ function render() {
   const r = ROUNDS[current] || FINAL;
   const odd = current % 2;
   stopSound();
+  // большой стикер Вики вместо маленьких
+  $('game').classList.toggle('with-hero', !!r.hero);
+  $('heroBox').hidden = !r.hero;
+  $('hero').className = '';
+  if (r.hero) $('hero').src = `img/stickers/${r.hero}.webp`;
   setBg(current % 7 + 1);
   $('title').textContent = r.final ? 'Итоги' : `Раунд ${current + 1}`;
   $('prev').disabled = current === 0;
@@ -80,6 +87,7 @@ function render() {
 function fill(r, odd) {
   $('game').classList.remove('short');
   $('deco').hidden = true;
+  if (r.hero) return;
   if (innerHeight - $('card').getBoundingClientRect().bottom < 200) return;
 
   const free = EXTRA.filter(s => !r.st.includes(s));

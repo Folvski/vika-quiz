@@ -14,14 +14,7 @@ button { border: 0; cursor: pointer; color: #fff; }
 .btn:active, .arrow:active { transform: scale(.95); }
 
 #home { align-items: center; text-align: center; overflow: hidden; }
-.home-vika { width: min(48vw, 220px, 27vh); }
 h1 { color: #ff006a; font-weight: 800; font-size: min(13vw, 58px, 7.4vh); line-height: 1.1; margin: 2vh 0 1vh; }
-.home-bottom { margin-top: auto; width: 100%; padding-top: 2vh; }
-.num { display: flex; justify-content: flex-end; }
-.num img { height: min(32vw, 150px, 16vh); transform: rotate(-6deg); }
-.num img + img { transform: rotate(9deg); }
-.home-dogs { display: block; width: min(62vw, 280px, 30vh); margin-top: -4vh; transform: rotate(-3deg); }
-
 nav { display: flex; gap: 8px; }
 nav button { height: clamp(46px, 14vw, 56px); background: #ff4f97; border: 3px solid rgba(255,255,255,.55); border-radius: 50px; }
 .arrow { flex: 0 0 clamp(46px, 14vw, 56px); font-size: 24px; }
@@ -152,3 +145,42 @@ h1 { animation: beat 2.4s ease-in-out infinite; }
 .card .warn { margin-top: 16px; padding: 12px; border-radius: 16px; background: #fff3b0; font-size: clamp(14px, 4.4vw, 18px); font-weight: 700; }
 .dialog .memo { font-size: clamp(16px, 5vw, 22px); line-height: 1.35; }
 .photo img { object-position: 50% 20%; }
+/* главный экран: главная Вика, остальные выглядывают из-за спины */
+#home { height: 100vh; height: 100dvh; min-height: 0; }
+.collage { position: relative; flex: none; width: 100%; height: min(31vh, 80vw); }
+.collage img { position: absolute; object-fit: contain; width: 28%; height: 50%; filter: drop-shadow(0 4px 6px rgba(120,0,60,.3)); }
+.collage .main { left: 23%; top: 6%; width: 54%; height: 94%; z-index: 2; }
+.collage .c1 { left: 13%; top: 2%; }
+.collage .c2 { left: 45%; top: -5%; height: 40%; }
+.collage .c3 { right: 11%; top: 2%; }
+.collage .c4 { left: 2%; top: 30%; }
+.collage .c5 { right: 2%; top: 30%; }
+.collage .c6 { left: 13%; bottom: -2%; }
+.collage .c7 { right: 13%; bottom: -2%; }
+.home-bottom { margin-top: auto; width: 100%; padding-top: 1vh; }
+.num { display: flex; justify-content: flex-end; }
+.num img { height: min(28vw, 130px, 12vh); }
+.num img + img { transform: rotate(9deg); }
+.home-dogs { display: block; width: min(52vw, 240px, 21vh); margin-top: -4vh; }
+/* большой стикер в раунде: занимает место маленьких, страница не растёт */
+.with-hero .bottom, .with-hero .st-top, .with-hero .deco { display: none; }
+.hero-box { position: relative; z-index: 2; flex: 0 1 28vh; min-height: 120px; max-height: 240px; margin: 10px 0 -18px; pointer-events: none; }
+.hero-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 6px 10px rgba(120,0,60,.35)); }
+.with-hero .wrap { margin-top: 0; }
+#hero.lit { animation: shake .25s linear infinite; }
+/* палитра на всю карточку */
+.paint .pop-card { position: relative; min-height: min(70vh, 560px); overflow: hidden; border-color: #fff; border-width: 8px; }
+.pop-card .palette { position: absolute; inset: 0; width: auto; max-width: none; height: auto; border: 0; border-radius: 0; }
+.paint #popLabel, .paint #popValue { display: none; }
+.with-hero .card { padding-bottom: 16px; }
+.with-hero .card .btn { margin-top: 8px; padding-top: 8px; padding-bottom: 8px; }
+.with-hero .card .timer { margin: 2px 0; }
+.with-hero .card .word.small { font-size: clamp(18px, 6vw, 26px); margin: 0 0 4px; }
+.with-hero .card p { margin-bottom: 8px; }
+/* шапка всегда сверху */
+nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 10; }
+.with-hero .bottom { display: none; }
+/* короткое задание со стикером: блок по центру, шапка остаётся наверху */
+.with-hero .hero-box { margin-top: auto; }
+.with-hero .wrap { margin-bottom: auto; }
+#home h1 { margin: 1vh 0 0; font-size: min(12vw, 52px, 6.4vh); }
