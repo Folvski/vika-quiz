@@ -13,7 +13,8 @@ const EXTRA = ['s4', 's6', 's2', 's15', 's19', 's20', 's23', 's7', 's9', 's11'];
 
 // отдельное окно итогов после последнего раунда (только у Вики)
 const FINAL = { st: ['s6', 's21', 'h3'], final: true, html: '' };
-const lastPage = () => ROUNDS.length - (isVika ? 0 : 1);
+const END = { st: ['s6', 's21', 'h3'], hero: 'vika_laugh', end: true, html: '<h2>Конец!!</h2><p>Спасибо за игру!</p><p class="hint">Теперь Вика озвучивает результаты</p>' };
+const lastPage = () => ROUNDS.length + (isVika ? 1 : 0);
 
 const setBg = n => $('bg').style.backgroundImage = `url(img/bg/${n}.webp)`;
 
@@ -43,16 +44,17 @@ function showPopup(label, value, color, img) {
 $('popup').onclick = () => $('popup').hidden = true;
 
 function render() {
-  const r = ROUNDS[current] || FINAL;
+  const r = ROUNDS[current] || (current === ROUNDS.length ? END : FINAL);
   const odd = current % 2;
   stopSound();
   // большой стикер Вики вместо маленьких
   $('game').classList.toggle('with-hero', !!r.hero);
   $('heroBox').hidden = !r.hero;
   $('hero').className = '';
+  $('heroBox').style.setProperty('--hs', r.heroScale || 1);
   if (r.hero) $('hero').src = `img/stickers/${r.hero}.webp`;
   setBg(current % 7 + 1);
-  $('title').textContent = r.final ? 'Итоги' : `Раунд ${current + 1}`;
+  $('title').textContent = r.final ? 'Итоги' : r.end ? 'Конец!' : `Раунд ${current + 1}`;
   $('prev').disabled = current === 0;
   $('next').disabled = current === lastPage();
   $('card').innerHTML = (isVika && r.vikaHtml) || r.html;
@@ -72,7 +74,7 @@ function render() {
     el('p', 'warn', $('card'), `Вика, заранее подготовься к раунду ${num}: придумай 3 истории или факта о себе, 2 из них ложь и 1 правда, чтобы потом не задерживать гостей!`);
   }
   if (r.final) results($('card'));
-  else if (isVika && !r.pause) admin(r, $('card'));
+  else if (isVika && !r.pause && !r.end) admin(r, $('card'));
 
   sticker($('stTop'), r.st[0], odd ? -10 : 12);
   sticker($('stBottom'), r.st[1], odd ? 8 : -8);
@@ -82,6 +84,7 @@ function render() {
   scrollTo(0, 0);
   fill(r, odd);
   decorate();
+  if (r.end) { [0, 600, 1300].forEach(t => setTimeout(confetti, t)); sfx('win'); }
 }
 
 // если под карточкой много пустоты, центрируем её и добавляем стикеры

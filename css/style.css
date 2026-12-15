@@ -164,7 +164,7 @@ h1 { animation: beat 2.4s ease-in-out infinite; }
 .home-dogs { display: block; width: min(52vw, 240px, 21vh); margin-top: -4vh; }
 /* большой стикер в раунде: занимает место маленьких, страница не растёт */
 .with-hero .bottom, .with-hero .st-top, .with-hero .deco { display: none; }
-.hero-box { position: relative; z-index: 2; flex: 0 1 28vh; min-height: 120px; max-height: 240px; margin: 10px 0 -18px; pointer-events: none; }
+.hero-box { position: relative; z-index: 2; flex: 0 1 calc(28vh * var(--hs, 1)); min-height: calc(120px * var(--hs, 1)); max-height: calc(240px * var(--hs, 1)); margin: 10px 0 -18px; pointer-events: none; }
 .hero-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 6px 10px rgba(120,0,60,.35)); }
 .with-hero .wrap { margin-top: 0; }
 #hero.lit { animation: shake .25s linear infinite; }
@@ -186,3 +186,7 @@ nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index
 #home h1 { margin: 1vh 0 0; font-size: min(12vw, 52px, 6.4vh); }
 #mute { position: absolute; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 5; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.85); font-size: 20px; }
 #home { position: relative; }
+.react { padding: 34px 10px; max-width: none; font-size: clamp(20px, 6.5vw, 30px); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.toast-row { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; padding: 8px; border: 3px solid var(--c); border-radius: 16px; }
+.toast-row small { color: var(--c); font-weight: 700; }
+.toast-row b { font-size: clamp(20px, 6.5vw, 30px); text-align: center; }
