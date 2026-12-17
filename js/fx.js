@@ -1,5 +1,5 @@
 // Эффекты: конфетти, сердечки, гирлянда, появление карточки
-const COLORS = ['#ff006a', '#ffc400', '#0038ff', '#7b55ff', '#12c46b', '#ff8a00', '#ff4f97'];
+const COLORS = ['#f5237b', '#ffd166', '#3f51f5', '#9d6bff', '#12c46b', '#ff8a3d', '#ff6fb1'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function particle(x, y, text, color, dx, dy, fall, time) {

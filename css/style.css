@@ -1,192 +1,244 @@
+/* шрифты лежат рядом с сайтом и работают без интернета */
+@font-face { font-family: Unbounded; font-weight: 200 900; font-display: swap; src: url(../fonts/unbounded-cyrillic-wght-normal.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Unbounded; font-weight: 200 900; font-display: swap; src: url(../fonts/unbounded-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+@font-face { font-family: Montserrat; font-weight: 100 900; font-display: swap; src: url(../fonts/montserrat-cyrillic-wght-normal.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Montserrat; font-weight: 100 900; font-display: swap; src: url(../fonts/montserrat-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+
+:root {
+  --ink: #3a0d31;
+  --paper: #fff7fa;
+  --pink: #f5237b;
+  --rose: #c4125f;
+  --gold: #ffd166;
+  --display: Unbounded, Montserrat, sans-serif;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { font-family: Montserrat, sans-serif; font-weight: 500; color: #111; background: #ffd9e8; overflow-x: hidden; touch-action: manipulation; }
-#bg { position: fixed; inset: 0; z-index: -1; background: center / cover no-repeat url(../img/bg/1.webp); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #35093a; }
+body { font-family: Montserrat, sans-serif; font-weight: 500; color: var(--ink); overflow-x: hidden; touch-action: manipulation; }
 button, input, textarea { font: inherit; }
 button { border: 0; cursor: pointer; color: #fff; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-.screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 500px; margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 20px) 6.4vw calc(env(safe-area-inset-bottom, 0px) + 12px); }
+/* клеточка с сердечками из старого фона, поверх градиента */
+#bg::after { content: ''; position: absolute; inset: 0; background: center / cover url(../img/bg/grid.webp); opacity: .03; }
 
-.btn { display: block; width: 100%; max-width: 250px; margin: 12px auto 0; padding: 11px 16px; border-radius: 50px;
-  background: var(--c); border: 3px solid var(--b, rgba(255,255,255,.45)); font-size: clamp(17px, 5.6vw, 26px); overflow-wrap: anywhere; }
-.btn:active, .arrow:active { transform: scale(.95); }
+/* ===== фон: вечер с огоньками, у каждого раунда свой цвет ===== */
+#bg { --top: #7a1157; --bottom: #2b0736; --glow: #ff4f97;
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,209,102,.45) 0 14px, transparent 30px),
+    radial-gradient(circle at 88% 33%, rgba(255,255,255,.22) 0 22px, transparent 40px),
+    radial-gradient(circle at 7% 62%, rgba(255,255,255,.16) 0 30px, transparent 50px),
+    radial-gradient(circle at 93% 74%, rgba(255,209,102,.35) 0 12px, transparent 28px),
+    radial-gradient(circle at 28% 90%, rgba(255,255,255,.18) 0 18px, transparent 36px),
+    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--glow) 65%, transparent), transparent 70%),
+    linear-gradient(var(--top), var(--bottom)); }
+#bg[data-theme="2"] { --top: #53158a; --bottom: #1f0843; --glow: #b465ff; }
+#bg[data-theme="3"] { --top: #27307f; --bottom: #120f3d; --glow: #5d8bff; }
+#bg[data-theme="4"] { --top: #8a2b20; --bottom: #3a0a24; --glow: #ff9a3d; }
+#bg[data-theme="5"] { --top: #0d5c63; --bottom: #08253a; --glow: #2fd6b5; }
+#bg[data-theme="6"] { --top: #9c0f3f; --bottom: #340522; --glow: #ff5a6e; }
+#bg[data-theme="7"] { --top: #6c1479; --bottom: #240a45; --glow: #ff61d8; }
 
-#home { align-items: center; text-align: center; overflow: hidden; }
-h1 { color: #ff006a; font-weight: 800; font-size: min(13vw, 58px, 7.4vh); line-height: 1.1; margin: 2vh 0 1vh; }
-nav { display: flex; gap: 8px; }
-nav button { height: clamp(46px, 14vw, 56px); background: #ff4f97; border: 3px solid rgba(255,255,255,.55); border-radius: 50px; }
-.arrow { flex: 0 0 clamp(46px, 14vw, 56px); font-size: 24px; }
-.title { flex: 1; font-size: clamp(20px, 7vw, 30px); }
-.arrow:disabled { opacity: .45; }
+.screen { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 500px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 5vw calc(env(safe-area-inset-bottom, 0px) + 12px); }
 
+/* ===== кнопки: объёмные, проседают под пальцем ===== */
+.btn { display: block; width: 100%; max-width: 280px; min-height: 48px; margin: 12px auto 0; padding: 12px 18px; border-radius: 18px;
+  background: linear-gradient(color-mix(in srgb, var(--c) 78%, #fff), var(--c) 65%);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 62%, #000), 0 10px 18px rgba(40,0,30,.22);
+  font-weight: 700; font-size: clamp(16px, 5vw, 22px); overflow-wrap: anywhere; transition: transform .08s, box-shadow .08s; }
+.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 62%, #000), 0 3px 8px rgba(40,0,30,.22); }
+.btn:disabled { opacity: .38; cursor: default; box-shadow: none; }
+
+/* ===== меню раундов: сверху, всегда на виду ===== */
+nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 10; display: flex; gap: 8px; }
+nav button { height: clamp(48px, 14vw, 56px); border-radius: 50px; border: 3px solid rgba(255,255,255,.75);
+  background: linear-gradient(#ff6fae, var(--pink) 65%); box-shadow: 0 5px 0 #a80f52, 0 10px 20px rgba(20,0,20,.35); }
+nav button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #a80f52; }
+.arrow { flex: 0 0 clamp(48px, 14vw, 56px); font-size: 24px; font-weight: 700; }
+.title { flex: 1; font-family: var(--display); font-weight: 700; font-size: clamp(17px, 5.6vw, 25px); }
+.arrow:disabled { opacity: .5; }
+
+/* ===== карточка задания ===== */
 .wrap { position: relative; margin-top: clamp(30px, 10vw, 52px); }
-.card { background: rgba(255,255,255,.93); border-radius: 24px; padding: 34px clamp(18px, 7vw, 34px) 26px; overflow-wrap: anywhere; }
-.card h2 { color: #ff006a; font-size: clamp(26px, 9.5vw, 40px); line-height: 1.15; margin-bottom: 16px; padding-right: 52px; }
-.card p { font-size: clamp(17px, 5.8vw, 24px); line-height: 1.2; margin-bottom: 14px; }
-.card .hint { font-size: clamp(14px, 4.6vw, 19px); color: #555; }
+.card { position: relative; background: var(--paper); border-radius: 30px; padding: 40px clamp(18px, 6vw, 30px) 28px; overflow-wrap: anywhere; text-align: center;
+  box-shadow: 0 0 0 5px rgba(255,255,255,.22), 0 20px 45px rgba(20,0,20,.42); }
+.card h2 { font-family: var(--display); font-weight: 800; color: var(--rose); font-size: clamp(22px, 7.2vw, 34px); line-height: 1.2; margin-bottom: 16px; text-wrap: balance; }
+.card p { font-size: clamp(17px, 5.2vw, 22px); line-height: 1.35; margin-bottom: 14px; }
+.card .hint { font-size: clamp(14px, 4.1vw, 17px); color: #7d5a74; }
+.card .note { margin: 16px 0 0; }
+.card .pass { margin-top: 12px; font-weight: 700; }
 
+/* ===== стикеры с белой обводкой, как наклейки ===== */
+.st:not(.heart), .home-dogs, .collage img, .hero-box img {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(20,0,20,.35)); }
 .st { pointer-events: none; }
-.st-top { position: absolute; z-index: 1; right: -4vw; top: -36px; width: min(27vw, 130px); max-height: 130px; object-fit: contain; transform: rotate(var(--r)); }
-.bottom { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; min-height: 90px; margin-top: 8px; }
+.st-top { position: absolute; z-index: 1; right: -3vw; top: -40px; width: min(24vw, 116px); max-height: 100px; object-fit: contain; transform: rotate(var(--r)); }
+.bottom { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; min-height: 100px; margin-top: 18px; }
 .bottom.flip { flex-direction: row-reverse; }
-#stBottom { width: min(42vw, 200px); max-height: 190px; object-fit: contain; transform: rotate(var(--r)); }
-.heart { width: 14vw; max-width: 64px; align-self: center; margin: 0 8vw; transform: rotate(var(--r)); }
-
-#popup { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 7vw;
-  background: color-mix(in srgb, var(--c) 82%, transparent); }
-.pop-card { width: 100%; max-width: 420px; min-height: min(52vh, 440px); max-height: 100%; overflow: auto; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; text-align: center; padding: 24px; border-radius: 40px;
-  background: var(--c); border: 14px solid #fff; border-color: color-mix(in srgb, var(--c) 40%, #fff); color: #fff; animation: pop .25s ease-out; }
-#popLabel { color: #ffd1e6; font-weight: 600; font-size: 6vw; margin-bottom: 8px; }
-#popValue { font-weight: 700; font-size: 16vw; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
-#popValue.long { font-size: 9vw; }
-@media (min-width: 500px) { #popLabel { font-size: 28px; } #popValue { font-size: 72px; } #popValue.long { font-size: 42px; } }
-@keyframes pop { from { transform: scale(.6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pop-card { animation: none; } }
+#stBottom { width: min(40vw, 190px); max-height: 170px; object-fit: contain; transform: rotate(var(--r)); }
+.heart { width: 14vw; max-width: 64px; align-self: center; margin: 0 8vw; transform: rotate(var(--r)); filter: drop-shadow(0 0 8px rgba(255,255,255,.6)); }
 
 /* короткое задание: карточка по центру, стикеры сверху и снизу */
 .short .deco, .short .bottom { position: relative; flex: 1 1 0; min-height: 90px; margin: 0; }
-.short .wrap { margin: 12px 0; }
+.short .wrap { margin: 14px 0; }
 .short .st-top { display: none; }
-.short .deco img, .short .bottom img { position: absolute; top: 8%; height: 86%; max-height: 190px; width: 44%; object-fit: contain; transform: rotate(var(--r)); }
+.short .deco img, .short .bottom img { position: absolute; top: 8%; height: 82%; max-height: 180px; width: 42%; object-fit: contain; transform: rotate(var(--r)); }
+.short .deco img { top: auto; bottom: 0; }
 .short #stExtra1, .short #stBottom { left: 0; }
 .short #stExtra2 { right: 0; }
-.short #stHeart { right: 0; left: auto; width: 40%; max-width: none; margin: 0; }
-.short .deco img { top: auto; bottom: 0; }
+.short #stHeart { right: 0; left: auto; width: 38%; max-width: none; margin: 0; }
 
-/* пазл */
-.puzzle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #ddd; border-radius: 16px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* большой стикер в раунде: занимает место маленьких */
+.with-hero .bottom, .with-hero .st-top, .with-hero .deco { display: none; }
+.hero-box { position: relative; z-index: 2; flex: 0 1 calc(28vh * var(--hs, 1)); min-height: calc(120px * var(--hs, 1)); max-height: calc(240px * var(--hs, 1)); margin: auto 0 -16px; pointer-events: none; }
+.hero-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.with-hero .wrap { margin: 0 0 auto; }
+.with-hero .card { padding-bottom: 20px; }
+.with-hero .card .btn { margin-top: 10px; padding-top: 9px; padding-bottom: 9px; }
+.with-hero .card .timer { margin: 2px 0; }
+.with-hero .card .word.small { font-size: clamp(17px, 5.4vw, 24px); margin: 0 0 4px; }
+.with-hero .card p { margin-bottom: 8px; }
+
+/* ===== всплывающий ответ ===== */
+#popup { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 6vw;
+  background: color-mix(in srgb, var(--c) 55%, rgba(30,0,30,.82)); }
+.pop-card { width: 100%; max-width: 420px; min-height: min(52vh, 440px); max-height: 100%; overflow: auto; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 24px; border-radius: 40px; color: #fff;
+  border: 6px solid #fff; box-shadow: 0 25px 60px rgba(10,0,10,.5);
+  background:
+    radial-gradient(circle, rgba(255,255,255,.22) 3px, transparent 4px) 0 0 / 46px 46px,
+    radial-gradient(circle, rgba(255,209,102,.45) 3px, transparent 4px) 23px 23px / 46px 46px,
+    var(--c); }
+.pop-card::after { content: 'Нажми, чтобы закрыть'; margin-top: 20px; font-size: 14px; opacity: .8; }
+#popLabel { font-weight: 700; font-size: min(5.6vw, 26px); margin-bottom: 10px; }
+#popValue { font-family: var(--display); font-weight: 800; font-size: min(13vw, 62px); line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+#popValue.long { font-size: min(7.6vw, 36px); }
+#popValue.huge { font-family: Montserrat, sans-serif; font-size: min(6.4vw, 30px); }
+#popImg { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 20px; }
+
+/* горизонтальная карточка для раунда «Король говорит» */
+.side #popLabel, .side .pop-card::after { display: none; }
+.side .pop-card { position: absolute; left: 50%; top: 50%; width: 86vh; height: 84vw; min-height: 0; max-width: none; max-height: none; transform: translate(-50%, -50%) rotate(90deg); }
+/* палитра на всю карточку */
+.paint .pop-card { position: relative; min-height: min(70vh, 560px); overflow: hidden; border-width: 8px; }
+.paint #popLabel, .paint #popValue, .paint .pop-card::after { display: none; }
+.palette { display: flex; }
+.palette i { flex: 1; }
+.pop-card .palette { position: absolute; inset: 0; }
+
+/* ===== игры ===== */
+.puzzle { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #f3d3e2; border-radius: 18px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .piece { aspect-ratio: 1; background: url(../img/puzzle.jpg) 0 0 / 400% 400%; }
-.piece.picked { box-shadow: inset 0 0 0 4px #ff006a; filter: brightness(1.2); }
-.puzzle.solved { gap: 0; }
-.btn:disabled { opacity: .35; cursor: default; }
-/* выбор по фото */
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.photo { aspect-ratio: 1; min-width: 0; overflow: hidden; border: 4px solid var(--c); border-radius: 18px; background: var(--c); font-weight: 700; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-#popImg { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 16px; }
-/* поле ввода */
-.field { display: block; width: 100%; resize: none; padding: 12px 18px; border-radius: 22px; border: 3px solid #ffc2da; background: #ff006a; color: #fff; font-size: clamp(16px, 5.2vw, 22px); }
-.field::placeholder { color: #fff; }
-#popValue.huge { font-size: min(7vw, 34px); }
-.puzzle { position: relative; }
-.peek { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.piece.picked { box-shadow: inset 0 0 0 4px var(--pink); filter: brightness(1.2); }
 .piece.placed { box-shadow: inset 0 0 0 4px #2ecc71; }
-.hints { display: flex; gap: 8px; }
-.hints .btn { flex: 1; min-width: 0; font-size: clamp(13px, 4vw, 18px); padding: 9px 6px; }
-/* раунды 7–12 */
+.puzzle.solved { gap: 0; }
+.peek { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hints { display: flex; gap: 10px; }
+.hints .btn { flex: 1; min-width: 0; font-size: clamp(13px, 4vw, 17px); padding: 10px 6px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.photo { aspect-ratio: 1; min-width: 0; overflow: hidden; border: 4px solid var(--c); border-radius: 22px; background: var(--c); font-weight: 700; box-shadow: 0 6px 14px rgba(40,0,30,.25); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.photo:active { transform: scale(.96); }
+
+.field { display: block; width: 100%; resize: none; padding: 14px 18px; border-radius: 18px; border: 2px solid #f6a8c9; background: #fff; color: var(--ink); text-align: center; font-size: clamp(16px, 5vw, 20px); }
+.field:focus { border-color: var(--pink); outline: 3px solid rgba(245,35,123,.25); }
+.field::placeholder { color: #a5809a; }
+
 .comment { display: block; width: 100%; aspect-ratio: 1170 / 697; border-radius: 16px; cursor: pointer; }
-.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
-.pairs .btn { min-width: 0; padding: 9px 4px; font-size: clamp(14px, 4.4vw, 20px); }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.pairs .btn { min-width: 0; max-width: none; padding: 10px 4px; font-size: clamp(14px, 4.3vw, 19px); }
 .pairs .btn:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: 60%; }
 .btn.dark { color: #111; }
-.btn.on { outline: 4px solid #ff006a; outline-offset: 1px; }
-.btn.fact { max-width: none; border-radius: 20px; font-size: clamp(13px, 4.1vw, 18px); line-height: 1.25; }
-.palette { display: flex; width: 74vw; max-width: 320px; height: 220px; border: 4px solid #fff; border-radius: 24px; overflow: hidden; }
-.palette i { flex: 1; }
-/* раунды 13–19 */
-.timer, .word { text-align: center; font-weight: 800; color: #6600ff; margin: 8px 0; }
-.timer { font-size: clamp(34px, 13vw, 58px); }
-.word { font-size: clamp(30px, 11vw, 50px); color: #ff006a; }
-.range { display: block; width: 100%; height: 36px; accent-color: #ff006a; }
-input.field::placeholder { color: #fff; }
-.card .pass { margin-top: 12px; font-weight: 700; text-align: center; }
-.tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-.tabs .btn { margin: 0; }
-.tabs .btn:not(.on) { opacity: .5; }
-.tabs .btn.on { outline: 0; }
-/* горизонтальная карточка для раунда «Король говорит» */
-.side #popLabel { display: none; }
-.side .pop-card { position: absolute; left: 50%; top: 50%; width: 86vh; height: 84vw; min-height: 0; max-width: none; max-height: none; transform: translate(-50%, -50%) rotate(90deg); animation: none; }
-.card .note { margin-top: 12px; text-align: center; }
-/* админка Вики */
-.score { border-top: 3px dashed #ffc2da; margin-top: 20px; padding-top: 14px; }
-.card .score p { font-weight: 700; text-align: center; margin: 0; }
-.score .btn.on { outline: 4px solid #12a150; }
-#modal { position: fixed; inset: 0; z-index: 30; display: flex; padding: 7vw; overflow: auto; background: rgba(60, 0, 40, .75); }
-.dialog { width: 100%; max-width: 420px; margin: auto; padding: 24px 20px; border-radius: 28px; background: #fff; text-align: center; }
-.dialog h2 { color: #ff006a; font-size: clamp(22px, 7.5vw, 32px); margin-bottom: 10px; }
-.result { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 10px 16px; border-radius: 16px; background: var(--c); color: #fff; font-weight: 700; font-size: clamp(16px, 5.4vw, 22px); }
-.result.win { outline: 4px solid #ffc400; font-size: clamp(19px, 6.4vw, 26px); }
-.card h2.win-title { padding: 0; text-align: center; font-size: clamp(24px, 8.5vw, 36px); white-space: pre-line; overflow-wrap: break-word; }
-/* новые игры */
-.emoji { text-align: center; font-size: clamp(40px, 13vw, 64px); margin: 12px 0; line-height: 1.4; }
-.word.small { font-size: clamp(22px, 7.5vw, 34px); }
-.card .ban { text-align: center; color: #e0101c; font-weight: 700; }
+.btn.dark[style*="#ffffff"] { border: 2px solid #e5cbd9; }
+.btn.on { outline: 4px solid var(--gold); outline-offset: 2px; }
+.btn.fact { max-width: none; text-align: left; font-weight: 600; font-size: clamp(14px, 4vw, 17px); line-height: 1.35; }
+
+.timer, .word { font-family: var(--display); font-weight: 800; color: #6f23d9; margin: 10px 0; }
+.timer { font-size: clamp(30px, 11vw, 50px); font-variant-numeric: tabular-nums; }
+.word { font-size: clamp(27px, 9.4vw, 42px); color: var(--rose); }
+.word.small { font-size: clamp(20px, 6.6vw, 30px); }
+.card .ban { color: #d0101c; font-weight: 700; }
+.range { display: block; width: 100%; height: 44px; accent-color: var(--pink); }
+.emoji { font-size: clamp(34px, 11.5vw, 56px); margin: 14px 0; line-height: 1.4; }
+.react { padding: 38px 10px; max-width: none; border-radius: 28px; font-size: clamp(20px, 6.2vw, 28px); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 .bomb { display: block; width: 46%; aspect-ratio: 1; object-fit: contain; margin: 0 auto; }
-.bomb.lit { animation: shake .25s linear infinite; }
-@keyframes shake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.bomb.lit, #hero.lit { animation: shake .25s linear infinite; }
+.toast-row { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; padding: 10px; border-radius: 18px; background: color-mix(in srgb, var(--c) 10%, #fff); }
+.toast-row small { color: color-mix(in srgb, var(--c) 75%, #000); font-weight: 700; }
+.toast-row b { font-family: var(--display); font-size: clamp(18px, 5.6vw, 26px); }
+
+/* ===== админка Вики ===== */
+.score { border-top: 3px dotted #f6a8c9; margin-top: 24px; padding-top: 16px; }
+.card .score p { font-weight: 700; margin: 0; }
+.score .btn.on { outline: 4px solid #12a150; }
+.card .warn { margin-top: 16px; padding: 14px; border-radius: 16px; background: #fff0b8; font-size: clamp(14px, 4.2vw, 17px); font-weight: 700; }
+#modal { position: fixed; inset: 0; z-index: 30; display: flex; padding: 6vw; overflow: auto; background: rgba(35,0,35,.8); }
+.dialog { width: 100%; max-width: 420px; margin: auto; padding: 26px 20px; border-radius: 30px; background: var(--paper); text-align: center; }
+.dialog h2 { font-family: var(--display); color: var(--rose); font-size: clamp(20px, 6.4vw, 28px); margin-bottom: 10px; }
+.dialog .memo { font-size: clamp(16px, 4.8vw, 21px); line-height: 1.45; }
+.result { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 12px 18px; border-radius: 18px; background: var(--c); color: #fff; font-weight: 700; font-size: clamp(16px, 5vw, 21px); text-align: left; }
+.result.win { outline: 4px solid var(--gold); outline-offset: 2px; font-size: clamp(19px, 6vw, 25px); }
+.card h2.win-title { font-size: clamp(21px, 7vw, 31px); white-space: pre-line; overflow-wrap: break-word; }
+
+/* ===== главный экран ===== */
+#home { align-items: center; text-align: center; overflow: hidden; height: 100vh; height: 100dvh; min-height: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 58px); }
+/* гирлянда флажков */
+.flags { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 4px; border-top: 2px solid rgba(255,255,255,.7); }
+.flags i { width: 8.5%; max-width: 40px; height: 30px; background: var(--pink); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; animation: flap 2.2s ease-in-out infinite alternate; }
+.flags i:nth-child(3n+2) { background: var(--gold); animation-delay: -.7s; }
+.flags i:nth-child(3n) { background: #9d6bff; animation-delay: -1.4s; }
+.flags i:nth-child(1), .flags i:nth-child(9) { margin-top: 0; }
+.flags i:nth-child(2), .flags i:nth-child(8) { margin-top: 6px; }
+.flags i:nth-child(3), .flags i:nth-child(7) { margin-top: 11px; }
+.flags i:nth-child(4), .flags i:nth-child(6) { margin-top: 14px; }
+.flags i:nth-child(5) { margin-top: 15px; }
+#mute { position: absolute; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 52px); z-index: 5; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 20px; }
+/* главная Вика, остальные выглядывают из-за спины */
+.collage { position: relative; flex: none; width: 100%; height: min(30vh, 76vw); }
+.collage img { position: absolute; object-fit: contain; width: 28%; height: 50%; }
+.collage .main { left: 23%; top: 6%; width: 54%; height: 94%; z-index: 2; }
+.collage .c1 { left: 13%; top: 2%; }
+.collage .c2 { left: 45%; top: -3%; height: 40%; }
+.collage .c3 { right: 11%; top: 2%; }
+.collage .c4 { left: 1%; top: 32%; }
+.collage .c5 { right: 1%; top: 32%; }
+.collage .c6 { left: 12%; bottom: -1%; }
+.collage .c7 { right: 12%; bottom: -1%; }
+#home h1 { font-family: var(--display); font-weight: 900; color: #fff; font-size: min(11.4vw, 50px, 6.2vh); line-height: 1.12; margin: 2.2vh 0 1vh;
+  text-shadow: 0 4px 0 var(--pink), 0 0 30px rgba(255,97,180,.8); animation: beat 2.4s ease-in-out infinite; }
+#play { min-height: 58px; font-family: var(--display); font-size: clamp(18px, 5.6vw, 24px); animation: beat 1.6s ease-in-out infinite; }
+.home-bottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; width: 100%; padding-top: 1vh; }
+.num { display: flex; }
+.num img { height: min(27vw, 128px, 14vh); filter: drop-shadow(0 6px 12px rgba(20,0,20,.45)); }
+.num img + img { transform: rotate(9deg); margin-left: -6px; }
+.home-dogs { width: min(40vw, 190px, 19vh); }
+
 /* ===== анимации ===== */
-img[src*="vika"] { transform-origin: 50% 100%; animation: sway 2.6s ease-in-out infinite alternate; }
-@keyframes sway { from { rotate: -7deg; translate: -6px 0; } to { rotate: 7deg; translate: 6px 0; } }
+img[src*="vika"] { transform-origin: 50% 100%; animation: sway 2.8s ease-in-out infinite alternate; }
 .st:not([src*="vika"]), .home-dogs, .num img { animation: float 4.5s ease-in-out infinite alternate; }
 #stBottom:not([src*="vika"]), .home-dogs { animation-duration: 6s; animation-delay: -2s; }
 #stExtra2, .st.heart, .num img + img { animation-delay: -3s; }
+.card.enter { animation: enter .35s ease-out; }
+.pop-card { animation: pop .3s ease-out; }
+.side .pop-card { animation: none; }
+@keyframes sway { from { rotate: -5deg; translate: -4px 0; } to { rotate: 5deg; translate: 4px 0; } }
 @keyframes float { from { translate: 0 -4px; rotate: -3deg; } to { translate: 0 5px; rotate: 3deg; } }
-h1 { animation: beat 2.4s ease-in-out infinite; }
-#play { animation: beat 1.6s ease-in-out infinite; }
-@keyframes beat { 50% { scale: 1.05; } }
-.card.enter { animation: enter .4s ease-out; }
-@keyframes enter { from { opacity: 0; translate: 0 26px; scale: .95; } }
-.card.enter .btn { animation: bounce .45s .15s ease-out backwards; }
-.card.enter .btn:nth-of-type(even) { animation-delay: .25s; }
-@keyframes bounce { from { scale: .6; } 70% { scale: 1.06; } }
-@keyframes pop { from { scale: .5; opacity: 0; } 65% { scale: 1.05; } }
-.side .pop-card { animation: pop .3s ease-out; }
+@keyframes beat { 50% { scale: 1.04; } }
+@keyframes flap { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes enter { from { opacity: 0; translate: 0 20px; scale: .96; } }
+@keyframes pop { from { scale: .6; opacity: 0; } 65% { scale: 1.04; } }
+@keyframes shake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes blink { 50% { opacity: .35; box-shadow: none; } }
+
+/* конфетти и гирлянда из лампочек на карточке */
 .bit { position: fixed; z-index: 40; width: 8px; height: 13px; border-radius: 2px; pointer-events: none; }
 .heart-bit { width: auto; height: auto; font-style: normal; font-size: 18px; }
-.card { position: relative; }
-.garland { position: absolute; top: 4px; left: 14px; right: 14px; display: flex; justify-content: space-between; border-top: 2px solid #5b7a5b; pointer-events: none; }
-.garland b { width: 10px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: blink 1.5s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: .35; box-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
-.card .warn { margin-top: 16px; padding: 12px; border-radius: 16px; background: #fff3b0; font-size: clamp(14px, 4.4vw, 18px); font-weight: 700; }
-.dialog .memo { font-size: clamp(16px, 5vw, 22px); line-height: 1.35; }
-.photo img { object-position: 50% 20%; }
-/* главный экран: главная Вика, остальные выглядывают из-за спины */
-#home { height: 100vh; height: 100dvh; min-height: 0; }
-.collage { position: relative; flex: none; width: 100%; height: min(31vh, 80vw); }
-.collage img { position: absolute; object-fit: contain; width: 28%; height: 50%; filter: drop-shadow(0 4px 6px rgba(120,0,60,.3)); }
-.collage .main { left: 23%; top: 6%; width: 54%; height: 94%; z-index: 2; }
-.collage .c1 { left: 13%; top: 2%; }
-.collage .c2 { left: 45%; top: -5%; height: 40%; }
-.collage .c3 { right: 11%; top: 2%; }
-.collage .c4 { left: 2%; top: 30%; }
-.collage .c5 { right: 2%; top: 30%; }
-.collage .c6 { left: 13%; bottom: -2%; }
-.collage .c7 { right: 13%; bottom: -2%; }
-.home-bottom { margin-top: auto; width: 100%; padding-top: 1vh; }
-.num { display: flex; justify-content: flex-end; }
-.num img { height: min(28vw, 130px, 12vh); }
-.num img + img { transform: rotate(9deg); }
-.home-dogs { display: block; width: min(52vw, 240px, 21vh); margin-top: -4vh; }
-/* большой стикер в раунде: занимает место маленьких, страница не растёт */
-.with-hero .bottom, .with-hero .st-top, .with-hero .deco { display: none; }
-.hero-box { position: relative; z-index: 2; flex: 0 1 calc(28vh * var(--hs, 1)); min-height: calc(120px * var(--hs, 1)); max-height: calc(240px * var(--hs, 1)); margin: 10px 0 -18px; pointer-events: none; }
-.hero-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 6px 10px rgba(120,0,60,.35)); }
-.with-hero .wrap { margin-top: 0; }
-#hero.lit { animation: shake .25s linear infinite; }
-/* палитра на всю карточку */
-.paint .pop-card { position: relative; min-height: min(70vh, 560px); overflow: hidden; border-color: #fff; border-width: 8px; }
-.pop-card .palette { position: absolute; inset: 0; width: auto; max-width: none; height: auto; border: 0; border-radius: 0; }
-.paint #popLabel, .paint #popValue { display: none; }
-.with-hero .card { padding-bottom: 16px; }
-.with-hero .card .btn { margin-top: 8px; padding-top: 8px; padding-bottom: 8px; }
-.with-hero .card .timer { margin: 2px 0; }
-.with-hero .card .word.small { font-size: clamp(18px, 6vw, 26px); margin: 0 0 4px; }
-.with-hero .card p { margin-bottom: 8px; }
-/* шапка всегда сверху */
-nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 10; }
-.with-hero .bottom { display: none; }
-/* короткое задание со стикером: блок по центру, шапка остаётся наверху */
-.with-hero .hero-box { margin-top: auto; }
-.with-hero .wrap { margin-bottom: auto; }
-#home h1 { margin: 1vh 0 0; font-size: min(12vw, 52px, 6.4vh); }
-#mute { position: absolute; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 5; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.85); font-size: 20px; }
-#home { position: relative; }
-.react { padding: 34px 10px; max-width: none; font-size: clamp(20px, 6.5vw, 30px); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-.toast-row { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; padding: 8px; border: 3px solid var(--c); border-radius: 16px; }
-.toast-row small { color: var(--c); font-weight: 700; }
-.toast-row b { font-size: clamp(20px, 6.5vw, 30px); text-align: center; }
+.garland { position: absolute; top: 10px; left: 24px; right: 24px; display: flex; justify-content: space-between; border-top: 2px solid #d9b8ca; pointer-events: none; }
+.garland b { width: 9px; height: 13px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: blink 1.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

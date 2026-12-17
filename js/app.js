@@ -16,7 +16,7 @@ const FINAL = { st: ['s6', 's21', 'h3'], final: true, html: '' };
 const END = { st: ['s6', 's21', 'h3'], hero: 'vika_laugh', end: true, html: '<h2>Конец!!</h2><p>Спасибо за игру!</p><p class="hint">Теперь Вика озвучивает результаты</p>' };
 const lastPage = () => ROUNDS.length + (isVika ? 1 : 0);
 
-const setBg = n => $('bg').style.backgroundImage = `url(img/bg/${n}.webp)`;
+const setBg = n => $('bg').dataset.theme = n;
 
 function sticker(el, name, angle) {
   el.hidden = !name;

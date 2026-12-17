@@ -37,7 +37,7 @@ let tick;
 function timer(card, key, seconds, label, onStart = () => {}, onEnd = () => {}) {
   state.ends ??= {};
   const face = el('div', 'timer', card);
-  const start = button(card, label, '#6600ff', () => {
+  const start = button(card, label, '#7b2ff7', () => {
     state.ends[key] = Date.now() + seconds * 1000;
     save();
     run();
@@ -107,12 +107,13 @@ const TABOO = [
 const TOPICS = ['Фрукты', 'Страны', 'Фильмы', 'Животные', 'Марки машин', 'То, что есть на кухне', 'То, что берут в отпуск', 'Еда на праздничном столе', 'Что можно подарить Вике', 'Женские имена', 'Города Беларуси', 'Имена мужские', 'Профессии', 'Цветы', 'Напитки', 'Сладости', 'Мультфильмы', 'Одежда', 'Овощи', 'Виды спорта', 'Певцы и певицы', 'Что есть в ванной', 'Что можно найти в женской сумочке', 'Бренды одежды', 'Что делают на дне рождения'];
 
 // таймер, который можно запускать заново
-function countdown(face, seconds, onEnd) {
+function countdown(face, seconds, onEnd, onSecond = () => {}) {
   const end = Date.now() + seconds * 1000;
   let last;
   const draw = () => {
     const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     if (left !== last && left > 0 && left < 30) sfx('tick');
+    if (left !== last && left > 0) onSecond(left);
     last = left;
     face.textContent = `0:${String(left).padStart(2, '0')}`;
     if (!left) { clearInterval(tick); sfx('end'); onEnd(); }
@@ -139,24 +140,24 @@ const GAMES = {
     const pick = kind => state[key] = { kind, text: TD[kind][r.part * 10 + Math.floor(Math.random() * 10)] };
     const show = () => {
       const { kind, text } = state[key];
-      showPopup(kind === 'truth' ? 'Правда:' : 'Действие:', text, kind === 'truth' ? '#0038ff' : '#ff006a');
+      showPopup(kind === 'truth' ? 'Правда:' : 'Действие:', text, kind === 'truth' ? '#3f51f5' : '#f5237b');
     };
     const lock = () => {
       b1.disabled = state[key]?.kind === 'dare';
       b2.disabled = state[key]?.kind === 'truth';
     };
     const choose = kind => () => { if (!state[key]) { pick(kind); save(); } lock(); show(); };
-    const b1 = button(card, 'Правда', '#0038ff', choose('truth'));
-    const b2 = button(card, 'Действие', '#ff006a', choose('dare'));
+    const b1 = button(card, 'Правда', '#3f51f5', choose('truth'));
+    const b2 = button(card, 'Действие', '#f5237b', choose('dare'));
     el('p', 'hint note', card, 'Выбрать можно только 1 раз!');
     lock();
   },
 
   reaction(r, card) {
-    const box = button(card, 'Проверить реакцию', '#ff006a', () => {});
+    const box = button(card, 'Проверить реакцию', '#f5237b', () => {});
     box.classList.add('react');
     const res = el('div', 'timer', card);
-    const show = button(card, 'Показать всем', '#0038ff', () => showPopup('Моя реакция:', res.textContent, '#0038ff'));
+    const show = button(card, 'Показать всем', '#3f51f5', () => showPopup('Моя реакция:', res.textContent, '#3f51f5'));
     show.hidden = true;
     let mode = 'idle', t0, finished = false;
     const paint = (text, color) => { box.textContent = text; box.style.setProperty('--c', color); };
@@ -178,11 +179,11 @@ const GAMES = {
       } else if (mode === 'wait') { // фальстарт
         clearTimeout(tick);
         mode = 'idle';
-        paint('Рано! Нажми и попробуй ещё раз', '#ff006a');
+        paint('Рано! Нажми и попробуй ещё раз', '#f5237b');
       } else if (mode === 'go') {
         finished = true;
         res.textContent = ((performance.now() - t0) / 1000).toFixed(3) + ' с';
-        paint('Готово!', '#6600ff');
+        paint('Готово!', '#7b2ff7');
         show.hidden = false;
         sfx('win');
       }
@@ -209,13 +210,13 @@ const GAMES = {
 
   who(r, card) {
     const list = el('div', 'pairs', card);
-    [...PLAYERS, ['Вика', '#6600ff']].forEach(([name, color]) =>
+    [...PLAYERS, ['Вика', '#7b2ff7']].forEach(([name, color]) =>
       button(list, name, color, () => showPopup('Это точно:', name, color)));
   },
 
   emoji(r, card) {
     el('div', 'emoji', card, r.emoji);
-    const b = button(card, '', '#ff006a', () => {
+    const b = button(card, '', '#f5237b', () => {
       showPopup('Это фильм:', r.answer, '#7b55ff');
       confetti();
       sfx('win');
@@ -240,7 +241,7 @@ const GAMES = {
     const deck = TABOO.slice(r.part * 10, r.part * 10 + 10).sort(() => Math.random() - .5);
     let n = 0, item = deck[0];
     el('p', 'hint', card, 'Слово появится только после «Старт»: окно закроется само, когда время выйдет, или кнопкой «Закрыть».');
-    button(card, 'Старт', '#6600ff', () => {
+    button(card, 'Старт', '#7b2ff7', () => {
       const d = modal();
       el('div', 'word', d, item[0]);
       el('p', 'ban', d, `Нельзя: ${item[1]}`);
@@ -249,7 +250,7 @@ const GAMES = {
       countdown(face, 30, () => { face.textContent = 'Время вышло!'; setTimeout(closeModal, 1500); });
       button(d, 'Закрыть', '#e0101c', close);
     });
-    button(card, 'Другое слово', '#0038ff', () => { item = deck[++n % deck.length]; });
+    button(card, 'Другое слово', '#3f51f5', () => { item = deck[++n % deck.length]; });
     el('p', 'hint note', card, 'Другое слово можно взять до старта');
   },
 
@@ -265,10 +266,10 @@ const GAMES = {
       countdown(face, 30, () => {
         img.classList.remove('lit');
         start.disabled = change.disabled = false;
-        navigator.vibrate?.(600);
+        navigator.vibrate?.([500, 100, 500, 100, 900]); // взрыв
         showPopup('БУМ 💥', '', '#e0101c', 'img/stickers/vika_shock.webp');
         sfx('boom');
-      });
+      }, left => navigator.vibrate?.(left > 10 ? 120 : [150, 100, 150])); // тиканье, под конец двойное
     });
     const change = button(card, 'Другая тема', '#7b55ff', () => {
       word.textContent = topic = random(TOPICS, topic);
@@ -279,7 +280,7 @@ const GAMES = {
   audio(r, card) {
     const buttons = [];
     const reset = () => buttons.forEach(([b, label]) => b.textContent = label);
-    [['▶ Обрезанная', 'voice.mp3', '#6600ff'], ['▶ Полная версия', 'voice_full.mp3', '#ff006a']].forEach(([label, file, color]) => {
+    [['▶ Обрезанная', 'voice.mp3', '#7b2ff7'], ['▶ Полная версия', 'voice_full.mp3', '#f5237b']].forEach(([label, file, color]) => {
       const b = button(card, label, color, () => {
         const same = sound && b.textContent === '■ Стоп';
         if (sound) sound.pause();
@@ -313,7 +314,7 @@ const GAMES = {
     el('p', '', card, 'Что она сказала потом?').style.marginTop = '18px';
     ['Я просто в ахуе, она…', 'Я только что посралась…', 'Короче, я пошла…', 'Это просто пиздец, она…', 'Я только что ругалась с…']
       .forEach((text, i) => {
-        const color = ['#ff006a', '#ff00b3', '#0038ff', '#db3309', '#7b55ff'][i];
+        const color = ['#f5237b', '#cc1fae', '#3f51f5', '#e2542c', '#7b55ff'][i];
         button(card, `${i + 1}) ${text}`, color, () => showPopup('Мой вариант:', text, color)).classList.add('fact');
       });
   },
@@ -326,13 +327,13 @@ const GAMES = {
   },
 
   truth(r, card) {
-    ['#ff006a', '#0038ff', '#7b55ff'].forEach((color, i) =>
+    ['#f5237b', '#3f51f5', '#7b55ff'].forEach((color, i) =>
       button(card, `Факт ${i + 1}`, color, () => showPopup('Правда это:', `Факт ${i + 1}`, color)));
   },
 
   nick(r, card) {
     const list = el('div', 'pairs', card);
-    const colors = ['#ff006a', '#ff00b3', '#0038ff', '#db3309', '#7b55ff', '#6600ff', '#ff4f97'];
+    const colors = ['#f5237b', '#cc1fae', '#3f51f5', '#e2542c', '#7b55ff', '#7b2ff7', '#ff4f97'];
     const lock = () => [...list.children].forEach(b => {
       b.disabled = !!state.nick && b.textContent !== state.nick;
     });
@@ -363,7 +364,7 @@ const GAMES = {
       });
       if (name === 'Белый' || name === 'Голубой') b.classList.add('dark');
     });
-    const show = button(card, 'Показать всем ответ', '#ff006a', () => {
+    const show = button(card, 'Показать всем ответ', '#f5237b', () => {
       showPopup('', '', '#ff4f97');
       $('popup').classList.add('paint');
       const palette = el('div', 'palette', document.querySelector('.pop-card'));
@@ -377,7 +378,7 @@ const GAMES = {
     const range = el('input', 'range', card);
     Object.assign(range, { type: 'range', min: 1, max: 100, value: 50 });
     range.oninput = () => value.textContent = range.value;
-    button(card, 'Показать всем!', '#ff006a', () => showPopup('Мой ответ:', range.value, '#ff006a'));
+    button(card, 'Показать всем!', '#f5237b', () => showPopup('Мой ответ:', range.value, '#f5237b'));
   },
 
   king(r, card) {
@@ -390,7 +391,7 @@ const GAMES = {
     const input = el('input', 'field', card);
     input.placeholder = 'Мой персонаж:';
     input.maxLength = 30;
-    button(card, 'Передаю!', '#0038ff', () => {
+    button(card, 'Передаю!', '#3f51f5', () => {
       const text = input.value.trim();
       if (!text) return input.focus();
       word = text;
@@ -399,7 +400,7 @@ const GAMES = {
       again.hidden = false;
       open();
     });
-    const again = button(card, 'Открыть ещё раз', '#ff006a', open);
+    const again = button(card, 'Открыть ещё раз', '#f5237b', open);
     again.hidden = true;
   },
 
@@ -419,7 +420,7 @@ const GAMES = {
   },
 
   cases(r, card) {
-    const colors = ['#ff006a', '#0038ff', '#7b55ff', '#db3309'];
+    const colors = ['#f5237b', '#3f51f5', '#7b55ff', '#e2542c'];
     const [question, ...answers] = CASES[r.case];
     el('p', '', card, question);
     answers.forEach((text, i) => {
@@ -435,12 +436,12 @@ const GAMES = {
   memory(r, card) {
     if (!isVika) return el('p', 'hint', card, 'Текст видит только Вика. Ждём!');
     state.ends ??= {};
-    const start = button(card, 'Показать текст на 1 минуту', '#6600ff', () => {
+    const start = button(card, 'Показать текст на 1 минуту', '#7b2ff7', () => {
       state.ends.memory = Date.now() + 60000;
       save();
       open();
     });
-    const check = button(card, 'Сверить с оригиналом', '#ff006a', () => {
+    const check = button(card, 'Сверить с оригиналом', '#f5237b', () => {
       showPopup('Оригинал:', MEMORY_TEXT, '#7b55ff');
       $('popValue').style.fontSize = 'min(4.6vw, 22px)';
     });
@@ -468,9 +469,9 @@ const GAMES = {
     if (isVika) {
       if (!SECRETS.includes(state.secret)) state.secret = random(SECRETS);
       save();
-      const show = () => showPopup('Секретное слово:', state.secret, '#6600ff');
-      button(card, 'Подсмотреть слово', '#ff006a', show);
-      const change = button(card, 'Другое слово', '#0038ff', () => {
+      const show = () => showPopup('Секретное слово:', state.secret, '#7b2ff7');
+      button(card, 'Подсмотреть слово', '#f5237b', show);
+      const change = button(card, 'Другое слово', '#3f51f5', () => {
         state.secret = random(SECRETS, state.secret);
         save();
         show();
@@ -481,7 +482,7 @@ const GAMES = {
   },
 
   facts(r, card) {
-    const colors = ['#ff006a', '#0038ff', '#7b55ff', '#db3309'];
+    const colors = ['#f5237b', '#3f51f5', '#7b55ff', '#e2542c'];
     [
       'Когда Леша признавался ей в любви, то говорил: «Хоть у нас разница в возрасте и тебе 25 (ей было 20), но я тебя всё равно люблю»',
       'Вика училась играть на пианино, но на 2 сольфеджио решила, что в пизду',
@@ -512,10 +513,10 @@ const GAMES = {
     const peek = el('button', 'btn', hints, 'Показать фото');
     const place = el('button', 'btn', hints, '+1 деталь');
     peek.style.setProperty('--c', '#7b55ff');
-    place.style.setProperty('--c', '#0038ff');
+    place.style.setProperty('--c', '#3f51f5');
     const done = el('button', 'btn', card, 'Я всё!!');
-    done.style.setProperty('--c', '#ff006a');
-    done.onclick = () => { showPopup('Я всё!', '', '#ff006a', 'img/puzzle.jpg'); confetti(); sfx('win'); };
+    done.style.setProperty('--c', '#f5237b');
+    done.onclick = () => { showPopup('Я всё!', '', '#f5237b', 'img/puzzle.jpg'); confetti(); sfx('win'); };
 
     let from = null, picked = null;
     const draw = () => {
@@ -568,7 +569,7 @@ const GAMES = {
 
   choice(r, card) {
     const grid = el('div', 'grid', card);
-    ['#ff006a', '#0038ff', '#7b55ff', '#db3309'].forEach((color, i) => {
+    ['#f5237b', '#3f51f5', '#7b55ff', '#e2542c'].forEach((color, i) => {
       const src = `img/${r.folder}/${i + 1}.jpg`;
       const b = el('button', 'photo', grid);
       b.style.setProperty('--c', color);
@@ -587,12 +588,12 @@ const GAMES = {
     input.maxLength = 120;
     input.placeholder = 'Мой ответ:';
     const b = el('button', 'btn', card, 'Показать всем!');
-    b.style.setProperty('--c', '#2b59ff');
+    b.style.setProperty('--c', '#3f51f5');
     b.onclick = () => {
       const text = input.value.trim();
       if (!text) return input.focus();
       input.blur();
-      showPopup('Мой ответ:', text, '#0038ff');
+      showPopup('Мой ответ:', text, '#3f51f5');
     };
   }
 };

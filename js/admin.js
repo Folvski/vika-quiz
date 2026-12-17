@@ -71,5 +71,5 @@ function admin(r, card) {
     };
     draw();
   });
-  if (current === ROUNDS.length - 1) button(box, '🏆 Показать итоги', '#6600ff', () => { current = ROUNDS.length + 1; render(); });
+  if (current === ROUNDS.length - 1) button(box, '🏆 Показать итоги', '#7b2ff7', () => { current = ROUNDS.length + 1; render(); });
 }
